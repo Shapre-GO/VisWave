@@ -1,0 +1,69 @@
+
+
+
+-- ================= TABLES ==================
+
+-- ==== ПОЛЬЗОВАТЕЛИ ====
+CREATE TABLE IF NOT EXISTS users (
+    id         BIGSERIAL PRIMARY KEY,
+    login      VARCHAR(80) UNIQUE NOT NULL,
+    email      VARCHAR(100) UNIQUE NOT NULL,
+    password   VARCHAR(200) NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- ==== ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ ====
+CREATE TABLE IF NOT EXISTS users_profile (
+    user_id    BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    username   VARCHAR(100),
+    avatar_url VARCHAR(500),
+    bio        VARCHAR(300),
+
+    count_follower  BIGINT DEFAULT 0 CHECK (count_follower >= 0),
+    count_following BIGINT DEFAULT 0 CHECK(count_following >= 0),
+
+    count_blog  BIGINT DEFAULT 0 CHECK (count_blog >= 0),
+    count_post  BIGINT DEFAULT 0 CHECK (count_post >= 0),
+    count_topic BIGINT DEFAULT 0 CHECK (count_topic >= 0),
+    count_pin   BIGINT DEFAULT 0 CHECK (count_pin >= 0)
+);
+
+-- ==== КОНТЕНТ ПОЛЬЗОВАТЕЛЯ ====
+CREATE TABLE IF NOT EXISTS users_content (
+    id          BIGSERIAL PRIMARY KEY,
+    author_id   BIGINT REFERENCES users(id) ON DELETE CASCADE,
+    target_type VARCHAR(20) NOT NULL 
+        CHECK (target_type IN('blog', 'post', 'topic', 'pin')),
+
+    title        VARCHAR(200) NOT NULL, 
+    description  VARCHAR(300) DEFAULT NULL, -- Пин 10-300
+    text_content VARCHAR(2000) DEFAULT NULL, -- Для поста от 500 до 2000 \ топик 50-300 \ блог 0-1000 \ пин 0
+
+    count_like BIGINT DEFAULT 0 CHECK (count_like >= 0),
+    count_comment BIGINT DEFAULT 0 CHECK (count_comment >= 0),
+
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+CREATE INDEX idx_users_content_author_id ON users_content(author_id, target_type);
+
+
+-- ============ ТАБЛИЦ ДЛЯ РАБОТЫ С ПУБЛИЧНЫМИ ФАЙЛАМИ ============
+
+CREATE TABLE IF NOT EXISTS user_content_files (
+    -- В случае удаления обязательно в deleted_public_files
+    content_id BIGINT NOT NULL REFERENCES users_content(id) ON DELETE CASCADE,
+    file_url   TEXT NOT NULL
+);
+CREATE INDEX idx_user_content_files_content_id ON user_content_files(content_id);
+-- ============ ТАБЛИЦЫ ТЕГОВ ДЛЯ КОНТЕНТА ============
+
+-- child : таблица связки контента пользователя и тега
+CREATE TABLE IF NOT EXISTS user_content_hashtags (
+    content_id BIGINT REFERENCES users_content(id) ON DELETE CASCADE,
+    hashtag_tag VARCHAR(40) REFERENCES hashtags(tag) ON DELETE CASCADE,
+
+    PRIMARY KEY (content_id, hashtag_tag)
+);
+CREATE INDEX idx_user_content_hashtags_tag ON user_content_hashtags(hashtag_tag);
+
+

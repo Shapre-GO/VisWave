@@ -1,0 +1,51 @@
+.topic-card {
+    width: 100%;
+    max-width: 650px;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    border-radius: var(--radius-xl);
+    position: relative;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;           /* чтобы reactions-bar не вылезал за скругления */
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: var(--shadow-card);
+}
+
+.topic-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(167, 139, 250, 0.2);
+}
+
+.topic-card__body {
+    padding: 24px 24px 0;      /* отступы только для контента */
+    flex: 1;                    /* заставляет тело занимать доступное пространство */
+    display: flex;
+    flex-direction: column;
+}
+
+.topic-card__title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--color-white);
+    margin-bottom: 12px;
+    padding-top: 40px;          /* освобождаем место под author-overlay */
+}
+
+.topic-card__text {
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+    word-break: break-word;
+    margin-bottom: 16px;
+}
+
+.topic-card .reactions-bar {
+    margin-top: auto;           /* прижимаем к низу */
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(8px);
+    border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+}

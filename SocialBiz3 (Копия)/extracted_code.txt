@@ -1,0 +1,2437 @@
+📁 ПУТЬ: /home/tim/ZedProjects/SocialBiz3/static/index.html
+📄 СОДЕРЖИМОЕ:
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialBiz</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/feed-posts.css">
+    <link rel="stylesheet" href="css/feed-topics.css">
+    <link rel="stylesheet" href="css/feed-pins.css">
+    <link rel="stylesheet" href="css/feed-places.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar" aria-label="Main navigation">
+            <div class="sidebar__top">
+                <button class="sidebar__button sidebar__logo" id="sidebar-logo-home" aria-label="Home">
+                    <img src="./assets/svg/logo.svg" alt="Logo" class="button__icon">
+                </button>
+                <nav class="sidebar__nav" aria-label="Primary sections">
+                    <button class="sidebar__button sidebar__button--notifications hover-glow" aria-label="Notifications">
+                        <img src="./assets/svg/notification.svg" alt="Notifications" class="button__icon">
+                    </button>
+
+                    <div class="sidebar__profile-group" style="position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; gap: 10px;">
+                        <button class="sidebar__button sidebar__button--profile hover-glow" aria-label="Profile">
+                            <img src="./assets/svg/profile.svg" alt="Profile" class="button__icon">
+                        </button>
+                        
+                        <div id="org-switcher-trigger" class="org-indicator hover-glow" title="Мои организации">
+                            <span>B</span>
+                        </div>
+                        
+                        <div id="org-dropdown" class="org-dropdown" hidden>
+                            <div class="org-dropdown__list" id="org-list"></div>
+                            <button id="btn-create-org" class="org-dropdown__create-btn">+ Создать организацию</button>
+                        </div>
+                    </div>
+
+                    <button class="sidebar__button sidebar__button--chat hover-glow" aria-label="Chat">
+                        <img src="./assets/svg/chat.svg" alt="Chat" class="button__icon">
+                    </button>
+
+                    <button class="sidebar__button sidebar__button--groups hover-glow" aria-label="Groups">
+                        <img src="./assets/svg/group.svg" alt="Groups" class="button__icon">
+                    </button>
+                </nav>
+            </div>
+            <div class="sidebar__bottom">
+                <button class="sidebar__button sidebar__button--settings hover-glow" id="btn-auth-logout" aria-label="Logout">
+                    <img src="./assets/svg/settings.svg" alt="Settings" class="button__icon">
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-wrapper">
+            <div class="search">
+                <input type="text" class="search__input" placeholder="Search..." aria-label="System search">
+            </div>
+            
+            <div id="feed-container" class="feed-container"></div>
+            
+            <div class="action-bar-wrapper">
+                <div class="action-bar" role="toolbar" aria-label="Content actions">
+                    <button class="action-bar__button action-bar__button--posts hover-glow" data-feed="posts" aria-label="Posts">
+                        <img src="./assets/svg/posts.svg" alt="Posts" class="button__icon">
+                    </button>
+
+                    <button class="action-bar__button action-bar__button--topics hover-glow" data-feed="topics" aria-label="Topics">
+                        <img src="./assets/svg/topics.svg" alt="Topics" class="button__icon">
+                    </button>
+
+                    <button class="action-bar__button action-bar__button--create hover-glow" id="btn-global-create-content" aria-label="Create content">
+                        <img src="./assets/svg/create.svg" alt="Create" class="button__icon">
+                    </button>
+
+                    <button class="action-bar__button action-bar__button--pins hover-glow" data-feed="pins" aria-label="Pins">
+                        <img src="./assets/svg/pins.svg" alt="Pins" class="button__icon">         
+                    </button>
+
+                    <button class="action-bar__button action-bar__button--places hover-glow" data-feed="places" aria-label="Places">
+                        <img src="./assets/svg/maps.svg" alt="Places" class="button__icon">
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/main.js"></script>
+    <script src="js/business.js"></script>
+</body>
+</html>
+
+================================================================================
+
+📁 ПУТЬ: /home/tim/ZedProjects/SocialBiz3/static/profile-feeds/profile-subscribers.html
+📄 СОДЕРЖИМОЕ:
+<div class="subscription-item"><div class="subscription-item__avatar"></div><span class="subscription-item__nick">@sub_user</span></div>
+<div class="subscription-item"><div class="subscription-item__avatar"></div><span class="subscription-item__nick">@another</span></div>
+
+================================================================================
+
+📁 ПУТЬ: /home/tim/ZedProjects/SocialBiz3/static/profile-feeds/profile-pins.html
+📄 СОДЕРЖИМОЕ:
+<div class="profile-pins-grid">
+    <div class="pin-card"><img class="pin-card__image" src="assets/svg/tt1.jpg" alt=""><div class="author-overlay"><div class="author-overlay__avatar"></div><span>@owner</span></div><div class="reactions-overlay"><span>❤️ 12</span><span>💬 3</span><span>👁️ 45</span></div></div>
+    <div class="pin-card"><img class="pin-card__image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='500'%3E%3Crect fill='%231e1a40'/%3E%3C/svg%3E" alt=""><div class="author-overlay"><div class="author-overlay__avatar" style="background:#f0a;"></div><span>@owner</span></div><div class="reactions-overlay"><span>❤️ 55</span><span>💬 7</span><span>👁️ 102</span></div></div>
+</div>
+
+================================================================================
+
+📁 ПУТЬ: /home/tim/ZedProjects/SocialBiz3/static/profile-feeds/profile-posts.html
+📄 СОДЕРЖИМОЕ:
+<div class="profile-masonry">
+    <div class="profile-card-item">
+        <div class="profile-card-item__image-wrapper">
+            <div style="aspect-ratio: 16/5; background: linear-gradient(135deg, #2a1e3a, #1e1a40); width: 100%;"></div>
+            <div class="author-overlay"><div class="author-overlay__avatar"></div><span>@owner</span></div>
+        </div>
+        <div class="profile-card-item__text">User's post about travel.User's post about travel.User's post about travel.User's post about travel.User's post about travel.User's post about travel.User's post about travel.User's post about travel. This text may be long but it will stay inside thanks to word-break.</div>
+        <div class="reactions-bar"><span>❤️ 42</span><span>💬 12</span><span>👁️ 356</span></div>
+    </div>
+    <div class="profile-card-item">
+        <div class="profile-card-item__image-wrapper">
+            <div style="aspect-ratio: 16/5; background: linear-gradient(135deg, #1e1a40, #2a1e3a); width: 100%;"></div>
+            <div class="author-overlay"><div class="author-overlay__avatar" style="background:#f0a;"></div><span>@owner</span></div>
+        </div>
+        <div class="profile-card-item__text">Another post with a short caption.</div>
+        <div class="reactions-bar"><span>❤️ 17</span><span>💬 3</span><span>👁️ 89</span></div>
+    </div>
+</div>
+
+================================================================================
+
+📁 ПУТЬ: /home/tim/ZedProjects/SocialBiz3/static/profile-feeds/profile-subscriptions.html
+📄 СОДЕРЖИМОЕ:
+<div class="subscription-item"><div class="subscription-item__avatar"></div><span class="subscription-item__nick">@followed</span></div>
+<div class="subscription-item"><div class="subscription-item__avatar"></div><span class="subscription-item__nick">@friend</span></div>
+
+================================================================================
+
+📁 ПУТЬ: /home/tim/ZedProjects/SocialBiz3/static/profile-feeds/profile-topics.html
+📄 СОДЕРЖИМОЕ:
+<div class="profile-masonry">
+    <div class="profile-card-item profile-card-item--no-image">
+        <div class="author-overlay"><div class="author-overlay__avatar"></div><span>@owner</span></div>
+        <div class="profile-card-item__text">Topic without image. Discussing latest trends.</div>
+        <div class="reactions-bar"><span>❤️ 23</span><span>💬 8</span><span>👁️ 134</span></div>
+    </div>
+    <div class="profile-card-item profile-card-item--no-image">
+        <div class="author-overlay"><div class="author-overlay__avatar" style="background:#f0a;"></div><span>@owner</span></div>
+        <div class="profile-card-item__text">Another topic that might also have a bit more text to show that it wraps nicely.</div>
+        <div class="reactions-bar"><span>❤️ 5</span><span>💬 1</span><span>👁️ 67</span></div>
+    </div>
+</div>
+
+================================================================================
+
+📁 ПУТЬ: /home/tim/ZedProjects/SocialBiz3/static/profile-feeds/profile-blogs.html
+📄 СОДЕРЖИМОЕ:
+<div class="profile-masonry">
+    <div class="profile-card-item">
+        <div class="profile-card-item__image-wrapper">
+            <img class="profile-card-item__image" src="assets/svg/tt1.jpg" alt="">
+            <div class="author-overlay"><div class="author-overlay__avatar"></div><span>@author1</span></div>
+        </div>
+        <div class="profile-card-item__text">Blog post about design thinking.</div>
+        <div class="reactions-bar"><span>❤️ 23</span><span>💬 5</span><span>👁️ 112</span></div>
+    </div>
+    <div class="profile-card-item">
+        <div class="profile-card-item__image-wrapper">
+            <img class="profile-card-item__image" src="assets/svg/te.webp" alt="">
+            <div class="author-overlay"><div class="author-overlay__avatar" style="background:#f0a;"></div><span>@author2</span></div>
+        </div>
+        <div class="profile-card-item__text">Second blog entry.</div>
+        <div class="reactions-bar"><span>❤️ 7</span><span>💬 1</span><span>👁️ 34</span></div>
+    </div>
+    <div class="profile-card-item">
+        <div class="profile-card-item__image-wrapper">
+            <img class="profile-card-item__image" src="assets/svg/te3.jpg" alt="">
+            <div class="author-overlay"><div class="author-overlay__avatar" style="background:#f0a;"></div><span>@author2</span></div>
+        </div>
+        <div class="profile-card-item__text">Second blog entry.</div>
+        <div class="reactions-bar"><span>❤️ 7</span><span>💬 1</span><span>👁️ 34</span></div>
+    </div>
+</div>
+
+================================================================================
+
+📁 ПУТЬ: /home/tim/ZedProjects/SocialBiz3/static/css/feed-topics.css
+📄 СОДЕРЖИМОЕ:
+.topic-card {
+    width: 100%;
+    max-width: 650px;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    border-radius: var(--radius-xl);
+    position: relative;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;           /* чтобы reactions-bar не вылезал за скругления */
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: var(--shadow-card);
+}
+
+.topic-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(167, 139, 250, 0.2);
+}
+
+.topic-card__body {
+    padding: 24px 24px 0;      /* отступы только для контента */
+    flex: 1;                    /* заставляет тело занимать доступное пространство */
+    display: flex;
+    flex-direction: column;
+}
+
+.topic-card__title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--color-white);
+    margin-bottom: 12px;
+    padding-top: 40px;          /* освобождаем место под author-overlay */
+}
+
+.topic-card__text {
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+    word-break: break-word;
+    margin-bottom: 16px;
+}
+
+.topic-card .reactions-bar {
+    margin-top: auto;           /* прижимаем к низу */
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(8px);
+    border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+}
+
+================================================================================
+
+📁 ПУТЬ: /home/tim/ZedProjects/SocialBiz3/static/css/feed-pins.css
+📄 СОДЕРЖИМОЕ:
+.pins-grid {
+    width: 100%;
+    padding: 0 20px;
+    column-count: 2;
+    column-gap: 16px;
+}
+@media (min-width: 900px) { .pins-grid { column-count: 3; } }
+@media (min-width: 1400px) { .pins-grid { column-count: 4; } }
+
+.pin-card {
+    break-inside: avoid;
+    margin-bottom: 16px;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    position: relative;
+    background: rgba(30, 25, 55, 0.5);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.pin-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 20px rgba(167, 139, 250, 0.3);
+}
+
+.pin-card__image {
+    width: 100%;
+    display: block;
+    height: auto;
+    min-height: 180px;
+    object-fit: cover;
+    background: linear-gradient(45deg, #2a1e3a, #1e1a40);
+}
+
+================================================================================
+
+📁 ПУТЬ: /home/tim/ZedProjects/SocialBiz3/static/css/feed-places.css
+📄 СОДЕРЖИМОЕ:
+/* ===== Places Section ===== */
+.places {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.places__tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 28px;
+    background: rgba(20, 15, 35, 0.4);
+    backdrop-filter: blur(12px);
+    padding: 6px;
+    border-radius: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.places__tab {
+    padding: 10px 24px;
+    border-radius: 30px;
+    background: transparent;
+    border: none;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    font-size: var(--font-size-base);
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+    backdrop-filter: blur(4px);
+}
+.places__tab:hover {
+    color: var(--color-white);
+    background: rgba(255, 255, 255, 0.05);
+}
+.places__tab--active {
+    background: var(--color-accent-primary);
+    color: var(--color-white);
+    box-shadow: 0 4px 15px rgba(167, 139, 250, 0.5);
+    font-weight: 600;
+}
+
+.places__cards {
+    display: none;
+}
+.places__cards--active {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* ===== Place Card ===== */
+.place-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.place-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(167, 139, 250, 0.2);
+}
+
+.place-card__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    transition: transform 0.5s;
+}
+.place-card:hover .place-card__image {
+    transform: scale(1.03);
+}
+
+.place-card__body {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 8px;
+    padding: 8px;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);
+    flex: 1;
+}
+
+.place-card__left {
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.place-card__right {
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;          /* элементы прижаты к правому краю */
+    justify-content: space-between;
+}
+
+.place-card__detail {
+    width: 70%;
+    background: rgba(167, 139, 250, 0.15);
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    border-radius: 20px;
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;       /* контент по центру */
+    text-align: center;
+    gap: 6px;
+    font-size: var(--font-size-s);
+    color: var(--color-text-primary);
+    backdrop-filter: blur(4px);
+    margin-bottom: 6px;
+}
+.place-card__detail--rating {
+    color: #FBBF24;
+}
+
+.place-card__badges {
+    width: 70%;
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+    justify-content: flex-end;     /* значки тоже к правому краю */
+}
+
+.place-card__badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.35);   /* более тёмный фон с прозрачностью */
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: var(--color-accent-primary);
+    transition: all 0.3s;
+    cursor: default;
+}
+.place-card__badge:hover {
+    background: rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 12px rgba(167, 139, 250, 0.4);
+}
+
+.place-card__footer {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;       /* адрес по центру */
+    gap: 8px;
+    padding: 12px 16px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: var(--font-size-s);
+    color: var(--color-text-secondary);
+}
+.place-card__footer::before {
+    content: "📍";
+    font-size: 14px;
+}
+
+.place-card__header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.place-card__avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary));
+    box-shadow: 0 4px 12px rgba(167, 139, 250, 0.4);
+    flex-shrink: 0;
+}
+
+.place-card__title {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--color-white);
+    letter-spacing: -0.3px;
+}
+
+.place-card__description {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+================================================================================
+
+📁 ПУТЬ: /home/tim/ZedProjects/SocialBiz3/static/css/variables.css
+📄 СОДЕРЖИМОЕ:
+:root {
+    /* ===== Modern Dark Palette ===== */
+    --color-bg-deep: #0A0A14;
+    --color-bg-card: rgba(255, 255, 255, 0.04);
+    --color-bg-card-hover: rgba(255, 255, 255, 0.06);
+    --color-surface-glass: rgba(20, 20, 40, 0.5);
+    --color-border-subtle: rgba(255, 255, 255, 0.06);
+    --color-border-active: rgba(180, 130, 255, 0.5);
+    --color-accent-primary: #A78BFA;
+    --color-accent-secondary: #C084FC;
+    --color-accent-glow: rgba(167, 139, 250, 0.7);
+    --color-text-primary: #E2E2F0;
+    --color-text-secondary: #9B97B5;
+    --color-white: #FFFFFF;
+
+    /* Glass effects */
+    --glass-bg: rgba(18, 18, 33, 0.5);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.08);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    --glass-blur: blur(12px);
+
+    --shadow-glow: 0 0 20px var(--color-accent-glow);
+    --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.3);
+    --radius-xl: 24px;
+    --radius-l: 16px;
+    --radius-m: 12px;
+    --radius-s: 8px;
+    --radius-full: 999px;
+
+    --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-size-xs: 0.7rem;
+    --font-size-s: 0.85rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.4rem;
+    --font-size-xl: 1.8rem;
+
+    --sidebar-width: clamp(50px, 4vw, 70px);
+    --search-size: clamp(36px, 4vw, 44px);
+    --search-width-expanded: clamp(260px, 30vw, 500px);
+}
+
+================================================================================
+
+📁 ПУТЬ: /home/tim/ZedProjects/SocialBiz3/static/css/components.css
+📄 СОДЕРЖИМОЕ:
+/* ===== Shared components ===== */
+.author-overlay {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(12px);
+    border-radius: 30px;
+    padding: 6px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--font-size-xs);
+    color: var(--color-white);
+    z-index: 3;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.author-overlay__avatar {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #A78BFA, #C084FC);
+}
+
+.author-overlay__nick {
+    font-weight: 500;
+}
+
+.reactions-bar {
+    display: flex;
+    gap: 14px;
+    padding: 10px 16px;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    margin-top: auto;
+}
+
+.reactions-overlay {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 6px 14px;
+    display: flex;
+    gap: 12px;
+    font-size: var(--font-size-xs);
+    color: var(--color-white);
+    z-index: 3;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Universal glow effect */
+.hover-glow {
+    transition: box-shadow 0.3s ease, border-color 0.3s, background 0.3s;
+}
+.hover-glow:hover {
+    box-shadow: 0 0 18px var(--color-accent-glow);
+}
+
+================================================================================
+
+📁 ПУТЬ: /home/tim/ZedProjects/SocialBiz3/static/css/profile.css
+📄 СОДЕРЖИМОЕ:
+.profile-card {
+    width: 100%;
+    max-width: 650px;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: 32px;
+    margin: 0 auto 24px;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+}
+
+.profile-card__avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #A78BFA, #C084FC);
+    margin: 0 auto 16px;
+    box-shadow: 0 4px 20px rgba(167, 139, 250, 0.5);
+}
+
+.profile-card__login { font-size: var(--font-size-xl); color: var(--color-white); margin-bottom: 6px; }
+.profile-card__name { font-size: var(--font-size-base); color: var(--color-text-secondary); margin-bottom: 8px; }
+.profile-card__bio { font-size: var(--font-size-s); color: var(--color-text-secondary); max-width: 70%; margin: 0 auto; }
+
+.profile-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.stat-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-l);
+    padding: 14px 16px;
+    min-width: 90px;
+    cursor: pointer;
+    transition: all 0.25s;
+    color: var(--color-text-secondary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+.stat-btn:hover,
+.stat-btn--active {
+    background: rgba(167, 139, 250, 0.1);
+    border-color: var(--color-accent-primary);
+    box-shadow: 0 0 15px rgba(167, 139, 250, 0.3);
+    color: var(--color-white);
+}
+.stat-btn__value { font-size: var(--font-size-lg); font-weight: 700; }
+.stat-btn__label { font-size: var(--font-size-xs); }
+
+.profile-content {
+    max-width: 650px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* ===== Masonry layout (replaces profile-grid-2 / profile-grid-3) ===== */
+.profile-masonry {
+    column-gap: 16px;
+    column-fill: balance;
+    margin: 0;
+}
+
+.profile-masonry .profile-card-item {
+    break-inside: avoid;
+    margin-bottom: 16px;
+}
+
+/* ===== Card item ===== */
+.profile-card-item {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: var(--glass-border);
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    transition: all 0.3s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+.profile-card-item:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.5); }
+
+/* Image wrapper for positioning author overlay */
+.profile-card-item__image-wrapper {
+    position: relative;
+    line-height: 0;
+}
+.profile-card-item__image-wrapper .author-overlay {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.profile-card-item__image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.profile-card-item__text {
+    padding: 14px;
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+    flex: 1;
+    word-break: break-word;
+}
+
+/* No-image card — space for absolute author overlay */
+.profile-card-item--no-image {
+    padding-top: 56px;
+}
+.profile-card-item--no-image .author-overlay {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+/* ===== Subscriptions / subscribers ===== */
+.subscription-item {
+    display: flex; align-items: center; gap: 12px; padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.subscription-item__avatar { width: 36px; height: 36px; border-radius: 50%; background: #ccc; }
+.subscription-item__nick { font-weight: 500; color: var(--color-white); }
+
+================================================================================
+
+📁 ПУТЬ: /home/tim/ZedProjects/SocialBiz3/static/css/layout.css
+📄 СОДЕРЖИМОЕ:
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background: var(--color-bg-deep);
+    color: var(--color-text-primary);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.layout {
+    display: flex;
+    height: 100vh;
+}
+
+/* ----- Sidebar ----- */
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: linear-gradient(180deg, rgba(20, 15, 40, 0.95) 0%, rgba(30, 20, 55, 0.9) 100%);
+    backdrop-filter: blur(16px);
+    border-right: 1px solid var(--color-border-subtle);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+    gap: 12px;
+    flex-shrink: 0;
+    z-index: 30;
+}
+
+.sidebar__top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.sidebar__logo {
+    width: 70%;
+    aspect-ratio: 1;
+    border-radius: var(--radius-full);
+    background: radial-gradient(circle at 30% 30%, #A78BFA, #5B21B6);
+    border: none;
+    box-shadow: 0 0 20px rgba(167, 139, 250, 0.6);
+    margin-bottom: 1.5vh;
+    transition: box-shadow 0.3s;
+}
+.sidebar__logo:hover {
+    box-shadow: 0 0 35px rgba(167, 139, 250, 0.9);
+}
+
+.sidebar__button {
+    width: 70%;
+    aspect-ratio: 1;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    backdrop-filter: blur(4px);
+}
+.sidebar__button:hover,
+.sidebar__button:focus-visible {
+    background: rgba(167, 139, 250, 0.15);
+    border-color: var(--color-accent-primary);
+    color: var(--color-white);
+    box-shadow: 0 0 15px rgba(167, 139, 250, 0.4);
+    outline: none;
+}
+
+.button__icon {
+    width: 60%;
+    aspect-ratio: 1;
+
+    flex-shrink: 0;
+    display: block;
+}
+
+.sidebar__nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.sidebar__bottom {
+    margin-top: auto;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding-bottom: 10px;
+}
+
+/* ----- Main wrapper ----- */
+.main-wrapper {
+    flex: 1;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(160deg, #0f0c29, #302b63, #24243e);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ----- Search (animated pill) ----- */
+.search {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    width: var(--search-size);
+    height: var(--search-size);
+    border-radius: 999px;
+    background: rgba(20, 15, 35, 0.6);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1.2),
+                border-radius 0.4s ease,
+                padding 0.4s ease;
+    cursor: pointer;
+}
+
+.search:hover,
+.search:focus-within {
+    width: var(--search-width-expanded);
+    border-radius: 20px;
+    padding: 0 20px;
+    background: rgba(20, 15, 35, 0.8);
+    border-color: var(--color-accent-primary);
+    box-shadow: 0 0 30px rgba(167, 139, 250, 0.3);
+    justify-content: flex-start;
+}
+
+.search__input {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    color: var(--color-white);
+    font-size: var(--font-size-base);
+    outline: none;
+    text-align: center;
+    transition: text-align 0.3s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.search:hover .search__input,
+.search:focus-within .search__input {
+    text-align: left;
+    cursor: text;
+}
+
+.search__input::placeholder {
+    color: transparent;
+    transition: color 0.3s;
+}
+.search:hover .search__input::placeholder,
+.search:focus-within .search__input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* ----- Feed container ----- */
+.feed-container {
+    flex: 1;
+    width: 100%;
+    overflow-y: auto;
+    padding: calc(80px + 20px) 20px 120px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    scroll-behavior: smooth;
+    /* Custom scrollbar */
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+.feed-container::-webkit-scrollbar {
+    width: 4px;
+}
+.feed-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+.feed-container::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 2px;
+}
+.feed-container::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* ----- Action bar (bottom) ----- */
+.action-bar-wrapper {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+.action-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(15, 10, 30, 0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    padding: 8px 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.action-bar__button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.action-bar__button:hover,
+.action-bar__button:focus-visible {
+    background: rgba(167, 139, 250, 0.2);
+    border-color: var(--color-accent-primary);
+    box-shadow: 0 0 18px rgba(167, 139, 250, 0.5);
+    outline: none;
+}
+.action-bar__button--create {
+    background: radial-gradient(circle at 30% 30%, #9135a6, #4f5dad);
+    box-shadow: 0 0 20px rgba(167, 139, 250, 0.6);
+}
+.action-bar__button--create:hover,
+.action-bar__button--create:focus-visible {
+    box-shadow: 0 0 18px rgba(167, 139, 250, 0.5);
+    border-color: var(--color-accent-primary);
+    background: radial-gradient(circle at 30% 30%, #761f89, #25306e);
+    outline: none;
+}
+
+================================================================================
+
+📁 ПУТЬ: /home/tim/ZedProjects/SocialBiz3/static/css/feed-posts.css
+📄 СОДЕРЖИМОЕ:
+.post-card {
+    width: 100%;
+    max-width: 650px;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: var(--shadow-card);
+}
+.post-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(167, 139, 250, 0.2);
+}
+
+.post-card__image-wrapper {
+    position: relative;
+    aspect-ratio: 16 / 5;
+    background: linear-gradient(135deg, #2a1e3a, #1e1a40);
+    overflow: hidden;
+}
+.post-card__image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+.post-card:hover .post-card__image-wrapper img {
+    transform: scale(1.02);
+}
+
+.post-card__content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.post-card__title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--color-white);
+    margin-bottom: 8px;
+}
+
+.post-card__text {
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+    max-height: 4.5em;
+    overflow: hidden;
+    cursor: pointer;
+    transition: max-height 0.3s ease;
+}
+.post-card__text--expanded {
+    max-height: none;
+}
+
+================================================================================
+
+📁 ПУТЬ: /home/tim/ZedProjects/SocialBiz3/static/js/main.js
+📄 СОДЕРЖИМОЕ:
+document.addEventListener('DOMContentLoaded', () => {
+    const feedContainer = document.getElementById('feed-container');
+    const feedButtons = document.querySelectorAll('[data-feed]');
+    const profileButton = document.querySelector('.sidebar__button--profile');
+    const btnGlobalCreateContent = document.getElementById('btn-global-create-content');
+    const btnLogout = document.getElementById('btn-auth-logout');
+    const logoHome = document.getElementById('sidebar-logo-home');
+
+    let currentFeedCSS = null;
+    let currentProfileCSS = null;
+    let profileScriptLoaded = false;
+
+    // Глобальная функция для предотвращения коллизий CSS в SPA
+    window.removeCurrentCSS = function() {
+        if (currentFeedCSS) { currentFeedCSS.remove(); currentFeedCSS = null; }
+        if (currentProfileCSS) { currentProfileCSS.remove(); currentProfileCSS = null; }
+        const bizStyles = document.getElementById('biz-page-styles');
+        if (bizStyles) { bizStyles.remove(); }
+    };
+
+    // Токен авторизации (в продакшене храним в localStorage, проверяя валидность)
+    window.getAuthToken = function() {
+        return localStorage.getItem('access_token') || "";
+    };
+
+    // Универсальный метод отправки запросов с авторизацией
+    window.apiFetch = async function(url, options = {}) {
+        const token = window.getAuthToken();
+        options.headers = options.headers || {};
+        if (token) {
+            options.headers['Authorization'] = `Bearer ${token}`;
+        }
+        
+        let response = await fetch(url, options);
+        
+        // Если токен просрочен, пробуем сделать /refresh
+        if (response.status === 401 && url !== '/refresh') {
+            const refreshRes = await fetch('/refresh', { method: 'POST' });
+            if (refreshRes.ok) {
+                const refreshData = await refreshRes.json();
+                localStorage.setItem('access_token', refreshData.access_token);
+                options.headers['Authorization'] = `Bearer ${refreshData.access_token}`;
+                response = await fetch(url, options);
+            } else {
+                // Если рефреш не удался - перенаправляем на логин
+                showAuthModal();
+                throw new Error("Session expired");
+            }
+        }
+        return response;
+    };
+
+    // --- ЗАГРУЗКА ЛЕНТ КОНТЕНТА ---
+    function loadFeed(feedName) {
+        window.removeCurrentCSS();
+        
+        // Получаем статический шаблон
+        fetch(`feeds/feed-${feedName}.html`)
+            .then(res => res.text())
+            .then(html => {
+                feedContainer.innerHTML = html;
+                
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = `css/feed-${feedName}.css`;
+                document.head.appendChild(link);
+                currentFeedCSS = link;
+
+                if (feedName === 'posts') {
+                    // Обработчик сворачивания/разворачивания текста постов
+                    document.querySelectorAll('.post-card__text').forEach(t => {
+                        t.addEventListener('click', () => t.classList.toggle('post-card__text--expanded'));
+                    });
+                }
+                if (feedName === 'places') initPlacesTabs();
+
+                // Инициализируем перехватчик лайков/комментариев в ленте
+                initReactionListeners();
+                feedContainer.scrollTop = 0;
+            })
+            .catch(err => console.error(err));
+    }
+
+    // --- ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ (GET /profile/me) ---
+    function loadProfile() {
+        window.removeCurrentCSS();
+        
+        window.apiFetch('/profile/me')
+            .then(res => {
+                if (res.status === 401) {
+                    showAuthModal();
+                    return null;
+                }
+                return res.json();
+            })
+            .then(profileData => {
+                if (!profileData) return;
+                
+                // Рендерим шаблон профиля с реальными данными бэкенда
+                feedContainer.innerHTML = `
+                    <div class="profile-card" data-user-id="${profileData.user_id}">
+                        <div class="profile-card__avatar" style="background-image: url('${profileData.avatar_url || './assets/svg/profile.svg'}'); background-size: cover;"></div>
+                        <h2 class="profile-card__login">@${profileData.user_login}</h2>
+                        <p class="profile-card__name" id="editable-username">${profileData.username || 'Имя не указано'}</p>
+                        <p class="profile-card__bio" id="editable-bio">${profileData.bio || 'Описание профиля отсутствует.'}</p>
+                        <button class="biz-btn" id="btn-edit-profile-fields" style="margin-top:12px; padding: 4px 10px;">✏️ Редактировать</button>
+                        <input type="file" id="avatar-file-input" style="display:none;" accept="image/webp">
+                        <button class="biz-btn" id="btn-upload-avatar" style="margin-top:12px; padding: 4px 10px;">📷 Обновить WebP аватар</button>
+                    </div>
+                    <div class="profile-stats">
+                        <button class="stat-btn" data-stat="subscriptions"><span class="stat-btn__value">${profileData.count_following}</span><span class="stat-btn__label">Following</span></button>
+                        <button class="stat-btn" data-stat="subscribers"><span class="stat-btn__value">${profileData.count_follower}</span><span class="stat-btn__label">Followers</span></button>
+                        <button class="stat-btn" data-stat="blogs"><span class="stat-btn__value">${profileData.count_blogs}</span><span class="stat-btn__label">Blogs</span></button>
+                        <button class="stat-btn" data-stat="posts"><span class="stat-btn__value">${profileData.count_posts}</span><span class="stat-btn__label">Posts</span></button>
+                        <button class="stat-btn" data-stat="topics"><span class="stat-btn__value">${profileData.count_topics}</span><span class="stat-btn__label">Topics</span></button>
+                        <button class="stat-btn stat-btn--active" data-stat="pins"><span class="stat-btn__value">${profileData.count_photo_posts}</span><span class="stat-btn__label">Pins</span></button>
+                    </div>
+                    <div id="profile-content" class="profile-content"></div>
+                `;
+
+                const link = document.createElement('link');
+                link.rel = 'stylesheet'; 
+                link.href = 'css/profile.css';
+                document.head.appendChild(link);
+                currentProfileCSS = link;
+
+                // Загрузка вспомогательного скрипта профиля
+                if (!profileScriptLoaded) {
+                    const script = document.createElement('script');
+                    script.src = 'js/profile.js';
+                    document.body.appendChild(script);
+                    profileScriptLoaded = true;
+                } else if (window.initProfile) {
+                    window.initProfile();
+                }
+
+                initProfileMutationListeners(profileData.user_id);
+                feedContainer.scrollTop = 0;
+            })
+            .catch(err => console.error(err));
+    }
+
+    // --- ОБНОВЛЕНИЕ ДАННЫХ ПРОФИЛЯ ПОЛЬЗОВАТЕЛЯ ---
+    function initProfileMutationListeners(userId) {
+        // Изменение текстовых полей: POST /profile/field
+        document.getElementById('btn-edit-profile-fields')?.addEventListener('click', async () => {
+            const field = prompt("Что вы хотите изменить? (username / bio):");
+            if (field !== 'username' && field !== 'bio') return;
+            const value = prompt(`Введите новое значение для ${field}:`);
+            if (!value) return;
+
+            const res = await window.apiFetch('/profile/field', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ field: field, value: value })
+            });
+            if (res.ok) {
+                alert('Данные обновлены!');
+                loadProfile();
+            }
+        });
+
+        // Загрузка аватара: POST /profile/avatar
+        const fileInput = document.getElementById('avatar-file-input');
+        document.getElementById('btn-upload-avatar')?.addEventListener('click', () => fileInput.click());
+        
+        fileInput?.addEventListener('change', async () => {
+            if (!fileInput.files.length) return;
+            const formData = new FormData();
+            formData.append('avatar', fileInput.files[0]);
+
+            const token = window.getAuthToken();
+            const res = await fetch('/profile/avatar', {
+                method: 'POST',
+                headers: { 'Authorization': `Bearer ${token}` },
+                body: formData
+            });
+            if (res.ok) {
+                alert('Аватар обновлен!');
+                loadProfile();
+            } else {
+                alert('Ошибка валидации изображения на бэкенде. Требуется WebP 1:1, до 720p.');
+            }
+        });
+    }
+
+    // --- РЕАКЦИИ И ПОДПИСКИ (ЛАЙКИ, КОММЕНТАРИИ, ФОЛЛОВИНГ) ---
+    function initReactionListeners() {
+        // Перехватываем клики по элементам реакций во всех типах лент
+        feedContainer.addEventListener('click', async (e) => {
+            const target = e.target;
+            
+            // POST /like/create
+            if (target.matches('.action-like-btn')) {
+                const objId = target.dataset.id;
+                const objType = target.dataset.type;
+                const res = await window.apiFetch('/like/create', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ object_id: parseInt(objId), object_type: objType })
+                });
+                if (res.ok) target.classList.add('liked');
+            }
+
+            // POST /follow/create
+            if (target.matches('.action-follow-btn')) {
+                const authorId = target.dataset.authorId;
+                const res = await window.apiFetch('/follow/create', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ following_id: parseInt(authorId) })
+                });
+                if (res.ok) target.innerText = 'Subscribed';
+            }
+
+            // POST /comment/create
+            if (target.matches('.action-comment-submit')) {
+                const input = target.previousElementSibling;
+                const objId = target.dataset.id;
+                const objType = target.dataset.type;
+                if (!input.value.trim()) return;
+
+                const res = await window.apiFetch('/comment/create', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ object_id: parseInt(objId), object_type: objType, content: input.value.trim() })
+                });
+                if (res.ok) {
+                    alert('Комментарий добавлен');
+                    input.value = '';
+                }
+            }
+        });
+    }
+
+    // --- СОЗДАНИЕ КОНТЕНТА (POST /content/*) ---
+    btnGlobalCreateContent?.addEventListener('click', () => {
+        const type = prompt("Что вы хотите создать? (blog / post / topic / photo_post):").trim();
+        if (!['blog', 'post', 'topic', 'photo_post'].includes(type)) return;
+
+        if (type === 'topic') {
+            const title = prompt("Заголовок топика:");
+            const content = prompt("Содержимое топика:");
+            window.apiFetch('/content/topic', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ title, content, category: ["AI", "Tech"] })
+            }).then(res => { if (res.ok) alert('Топик опубликован!'); });
+        } else {
+            // Для blog, post, photo_post требуется multipart/form-data
+            const title = prompt("Заголовок:");
+            const content = prompt("Содержимое/Описание:");
+            alert("Выберите картинку формата WebP на следующем этапе.");
+            
+            const fileChooser = document.createElement('input');
+            fileChooser.type = 'file';
+            fileChooser.accept = 'image/webp';
+            fileChooser.onchange = async () => {
+                if (!fileChooser.files.length) return;
+                const formData = new FormData();
+                formData.append('title', title);
+                formData.append('content', content);
+                formData.append('short_desc', content);
+                formData.append('category', JSON.stringify(["General"]));
+                formData.append('file', fileChooser.files[0]);
+
+                const token = window.getAuthToken();
+                const res = await fetch(`/content/${type}`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` },
+                    body: formData
+                });
+                if (res.ok) alert('Контент успешно создан!');
+                else alert('Ошибка валидации параметров контента бэкендом.');
+            };
+            fileChooser.click();
+        }
+    });
+
+    // --- ОКНО АВТОРИЗАЦИИ (POST /login, POST /register) ---
+    function showAuthModal() {
+        window.removeCurrentCSS();
+        feedContainer.innerHTML = `
+            <div class="glass-panel" style="max-width:400px; margin: 40px auto; padding:30px; text-align:center;">
+                <h2 style="margin-bottom:20px; color:#fff;">Вход в систему</h2>
+                <form id="form-login-gate" style="display:flex; flex-direction:column; gap:12px;">
+                    <input type="email" id="auth-email" placeholder="Email" required style="padding:10px; border-radius:8px; border:1px solid #333; background:#000; color:#fff;">
+                    <input type="password" id="auth-pwd" placeholder="Пароль" required style="padding:10px; border-radius:8px; border:1px solid #333; background:#000; color:#fff;">
+                    <button type="submit" class="biz-btn" style="padding:10px;">Войти</button>
+                    <button type="button" id="btn-switch-to-register" style="background:transparent; border:none; color:var(--color-accent-primary); cursor:pointer; font-size:12px;">Создать аккаунт</button>
+                </form>
+            </div>
+        `;
+
+        document.getElementById('form-login-gate').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('auth-email').value;
+            const password = document.getElementById('auth-pwd').value;
+
+            const res = await fetch('/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
+            if (res.ok) {
+                const data = await res.json();
+                localStorage.setItem('access_token', data.access_token);
+                alert(`Приветствуем, ${data.username}!`);
+                loadFeed('posts');
+            } else {
+                alert('Неверные учетные данные');
+            }
+        });
+
+        document.getElementById('btn-switch-to-register').addEventListener('click', () => {
+            showRegisterModal();
+        });
+    }
+
+    function showRegisterModal() {
+        feedContainer.innerHTML = `
+            <div class="glass-panel" style="max-width:400px; margin: 40px auto; padding:30px; text-align:center;">
+                <h2 style="margin-bottom:20px; color:#fff;">Регистрация</h2>
+                <form id="form-register-gate" style="display:flex; flex-direction:column; gap:12px;">
+                    <input type="text" id="reg-login" placeholder="Логин (Unique)" required style="padding:10px; border-radius:8px; border:1px solid #333; background:#000; color:#fff;">
+                    <input type="email" id="reg-email" placeholder="Email" required style="padding:10px; border-radius:8px; border:1px solid #333; background:#000; color:#fff;">
+                    <input type="password" id="reg-pwd" placeholder="Пароль" required style="padding:10px; border-radius:8px; border:1px solid #333; background:#000; color:#fff;">
+                    <button type="submit" class="biz-btn" style="padding:10px;">Зарегистрироваться</button>
+                </form>
+            </div>
+        `;
+        document.getElementById('form-register-gate').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const login = document.getElementById('reg-login').value;
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-pwd').value;
+
+            const res = await fetch('/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ login, email, password })
+            });
+            if (res.ok) {
+                alert('Успешная регистрация! Войдите в профиль.');
+                showAuthModal();
+            }
+        });
+    }
+
+    // --- LOGOUT (POST /logout) ---
+    btnLogout?.addEventListener('click', () => {
+        fetch('/logout', { method: 'POST' }).then(() => {
+            localStorage.removeItem('access_token');
+            showAuthModal();
+        });
+    });
+
+    function initPlacesTabs() {
+        const tabs = document.querySelectorAll('.places__tab');
+        const containers = document.querySelectorAll('.places__cards');
+        function switchTab(tab) {
+            tabs.forEach(t => t.classList.remove('places__tab--active'));
+            tab.classList.add('places__tab--active');
+            const target = tab.dataset.tab;
+            containers.forEach(c => c.classList.toggle('places__cards--active', c.dataset.tab === target));
+        }
+        tabs.forEach(tab => tab.addEventListener('click', () => switchTab(tab)));
+        if (tabs.length && !document.querySelector('.places__tab--active')) switchTab(tabs[0]);
+    }
+
+    feedButtons.forEach(btn => btn.addEventListener('click', () => loadFeed(btn.dataset.feed)));
+    if (profileButton) profileButton.addEventListener('click', loadProfile);
+    logoHome?.addEventListener('click', () => loadFeed('posts'));
+
+    // Инициализация стартовой страницы
+    if (window.getAuthToken()) {
+        loadFeed('posts');
+    } else {
+        showAuthModal();
+    }
+});
+
+================================================================================
+
+📁 ПУТЬ: /home/tim/ZedProjects/SocialBiz3/static/js/profile.js
+📄 СОДЕРЖИМОЕ:
+(function() {
+    let profileContent, statButtons, resizeHandler = null;
+
+    /* Применяет masonry-раскладку ко ВСЕМ .profile-masonry и .profile-pins-grid */
+    function computeMasonryLayout(grid) {
+        if (!grid) return;
+        const container = grid.parentElement;
+        const gap = parseFloat(getComputedStyle(grid).columnGap) || 16;
+        const minColWidth = 250;
+        const cols = Math.max(1, Math.floor((container.clientWidth + gap) / (minColWidth + gap)));
+        grid.style.columnCount = cols;
+    }
+
+    function handleResize() {
+        document.querySelectorAll('.profile-masonry, .profile-pins-grid').forEach(computeMasonryLayout);
+    }
+
+    function loadProfileFeed(name) {
+        fetch(`profile-feeds/profile-${name}.html`)
+            .then(r => r.text())
+            .then(html => {
+                profileContent.innerHTML = html;
+                /* Всегда пересчитываем masonry, если есть сетки */
+                const masonryGrids = document.querySelectorAll('.profile-masonry, .profile-pins-grid');
+                if (masonryGrids.length > 0) {
+                    masonryGrids.forEach(computeMasonryLayout);
+                    window.addEventListener('resize', handleResize);
+                } else {
+                    window.removeEventListener('resize', handleResize);
+                }
+            })
+            .catch(err => console.error(err));
+    }
+
+    function init() {
+        profileContent = document.getElementById('profile-content');
+        statButtons = document.querySelectorAll('.stat-btn');
+        if (!profileContent || !statButtons.length) return;
+
+        statButtons.forEach(b => b.addEventListener('click', function() {
+            statButtons.forEach(x => x.classList.remove('stat-btn--active'));
+            this.classList.add('stat-btn--active');
+            loadProfileFeed(this.dataset.stat);
+        }));
+
+        const active = document.querySelector('.stat-btn--active') || statButtons[0];
+        loadProfileFeed(active.dataset.stat);
+    }
+
+    init();
+    window.initProfile = init;
+})();
+
+================================================================================
+
+📁 ПУТЬ: /home/tim/ZedProjects/SocialBiz3/static/js/business.js
+📄 СОДЕРЖИМОЕ:
+(function() {
+    console.log("[SocialBiz-BizScript] Инициализация.");
+
+    const trigger = document.getElementById('org-switcher-trigger');
+    const dropdown = document.getElementById('org-dropdown');
+    const orgList = document.getElementById('org-list');
+    const btnCreateOrg = document.getElementById('btn-create-org');
+    const feedContainer = document.getElementById('feed-container');
+
+    let currentActiveOrgID = null;
+    let currentActiveRoomID = null;
+    let messagePollingInterval = null;
+    let orgChatId = null;
+    let orgInfo = null;
+
+    let modalState = {
+        targetStructId: null,
+        targetMemberType: null,
+        targetMemberId: null
+    };
+
+    const expandedStructuresCache = new Map();
+
+    // --- СЕЛЕКТОР ОРГАНИЗАЦИЙ ---
+    trigger?.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        if (dropdown.hasAttribute('hidden')) {
+            await loadOrgList();
+            dropdown.removeAttribute('hidden');
+        } else {
+            dropdown.setAttribute('hidden', '');
+        }
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!dropdown.contains(e.target) && e.target !== trigger) {
+            dropdown.setAttribute('hidden', '');
+        }
+    });
+
+    async function loadOrgList() {
+        try {
+            orgList.innerHTML = `<p style="padding:10px;font-size:12px;color:gray;">Загрузка...</p>`;
+            const res = await window.apiFetch('/organization/memberships');
+            if (!res.ok) throw new Error(`Ошибка ${res.status}`);
+            const data = await res.json();
+            const memberships = data.org_memberships || [];
+            if (memberships.length === 0) {
+                orgList.innerHTML = `<p style="padding:10px;font-size:12px;color:var(--color-text-secondary);text-align:center;">Нет организаций</p>`;
+                return;
+            }
+            orgList.innerHTML = memberships.map(org => `
+                <div class="org-dropdown__item" data-org-id="${org.org_id}">
+                    <img src="${org.logo_url || './assets/svg/default-org.svg'}" class="org-dropdown__avatar" alt="logo">
+                    <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${org.org_name}</span>
+                </div>
+            `).join('');
+            orgList.querySelectorAll('.org-dropdown__item').forEach(item => {
+                item.addEventListener('click', () => {
+                    dropdown.setAttribute('hidden', '');
+                    switchToBusinessAccount(Number(item.dataset.orgId));
+                });
+            });
+        } catch (err) {
+            console.error(err);
+            orgList.innerHTML = `<p style="padding:10px;font-size:12px;color:red;">Ошибка</p>`;
+        }
+    }
+
+    btnCreateOrg?.addEventListener('click', async () => {
+        const name = prompt('Название организации:');
+        if (!name) return;
+        try {
+            const res = await window.apiFetch('/organization/create', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({org_name: name})
+            });
+            if (res.status === 201) {
+                alert('Организация создана');
+                await loadOrgList();
+            }
+        } catch (err) { console.error(err); }
+    });
+
+    // --- SPA ПЕРЕКЛЮЧЕНИЕ ---
+    async function switchToBusinessAccount(orgId) {
+        currentActiveOrgID = orgId;
+        clearInterval(messagePollingInterval);
+        currentActiveRoomID = null;
+        orgChatId = null;
+        orgInfo = null;
+
+        try {
+            const viewRes = await fetch('feeds/business-panel.html');
+            const templateHtml = await viewRes.text();
+            if (window.removeCurrentCSS) window.removeCurrentCSS();
+            feedContainer.innerHTML = templateHtml;
+
+            const styleLink = document.createElement('link');
+            styleLink.id = 'biz-page-styles';
+            styleLink.rel = 'stylesheet';
+            styleLink.href = 'css/business.css';
+            document.head.appendChild(styleLink);
+
+            const panelRes = await window.apiFetch(`/organization/${orgId}/panel`);
+            if (!panelRes.ok) throw new Error(`Ошибка загрузки панели (${panelRes.status})`);
+            const panelData = await panelRes.json();
+
+            renderPanelContent(panelData, orgId);
+            await loadChatPanel(orgId);
+            bindBusinessEvents();
+            initModals();
+            restoreExpandedStructures();
+        } catch (err) {
+            console.error(err);
+            feedContainer.innerHTML = `<div class="glass-panel" style="margin:20px;padding:20px;color:#ef4444;text-align:center;">
+                <h3>⚠️ Ошибка</h3><p>${err.message}</p></div>`;
+        }
+    }
+
+    function renderPanelContent(data, orgId) {
+        orgInfo = data.org_info;
+        orgChatId = orgInfo.chat_id ?? null;
+
+        document.getElementById('biz-logo').src = orgInfo.logo_url || './assets/svg/default-org.svg';
+        document.getElementById('biz-name').textContent = orgInfo.name;
+        document.getElementById('biz-status').textContent =
+            `Статус: ${orgInfo.status} • ${orgInfo.is_admin ? 'Администратор' : 'Сотрудник'}`;
+
+        const actionsContainer = document.getElementById('biz-main-actions');
+        if (actionsContainer) {
+            actionsContainer.innerHTML = `
+                <button class="biz-btn" id="btn-add-employee">👥 Добавить сотрудника</button>
+                <button class="biz-btn" id="btn-employee-list">📋 Список сотрудников</button>
+            `;
+        }
+
+        const isAdmin = orgInfo.is_admin;
+        document.getElementById('btn-add-public-structure').style.display = isAdmin ? 'flex' : 'none';
+        document.getElementById('btn-add-private-structure').style.display = isAdmin ? 'flex' : 'none';
+
+        const renderStructList = (list, containerId) => {
+            const container = document.getElementById(containerId);
+            if (!list || list.length === 0) {
+                container.innerHTML = `<p style="color:var(--color-text-secondary);font-size:12px;padding:6px;">Нет структур</p>`;
+                return;
+            }
+            container.innerHTML = list.map(st => {
+                const adminControls = (st.is_admin || isAdmin);
+                const chatId = st.chat_id ?? null;
+                const hasChat = chatId !== null;
+                const chatBtnClass = hasChat ? 'struct-chat-btn' : 'struct-chat-btn struct-chat-btn--missing';
+                return `
+                    <div class="biz-structure-card" data-structure-id="${st.id}" data-chat-id="${chatId || ''}">
+                        <button class="${chatBtnClass}" title="${hasChat ? 'Чат структуры' : 'Чат не создан'}">💬</button>
+                        <div class="struct-right">
+                            <div class="struct-top">
+                                <span class="struct-name">${escHtml(st.name)}</span>
+                                <span class="struct-toggle-icon" data-struct-id="${st.id}">▼</span>
+                            </div>
+                            <div class="struct-bottom">
+                                ${adminControls ? `<button class="struct-add-member-btn" data-struct-id="${st.id}" title="Добавить участника">+</button>` : ''}
+                                ${adminControls ? `<button class="struct-action-btn" data-struct-id="${st.id}" title="Создать секцию">+</button>` : `<div class="struct-action-gradient"></div>`}
+                                ${adminControls ? `<button class="struct-members-btn" title="Список участников">👥</button>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="struct-sections-wrapper" id="sections-${st.id}">
+                        <div class="struct-sections-inner"></div>
+                    </div>
+                `;
+            }).join('');
+        };
+
+        renderStructList(data.structures.public_structures, 'biz-public-structures');
+        renderStructList(data.structures.private_structures, 'biz-private-structures');
+    }
+
+    function escHtml(str) {
+        if (!str) return '';
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+    }
+
+    function restoreExpandedStructures() {
+        const orgCache = expandedStructuresCache.get(currentActiveOrgID);
+        if (!orgCache || orgCache.size === 0) return;
+        for (const structId of orgCache) {
+            const wrapper = document.getElementById(`sections-${structId}`);
+            const icon = document.querySelector(`.struct-toggle-icon[data-struct-id="${structId}"]`);
+            if (wrapper && icon) {
+                loadSectionsIntoWrapper(structId, wrapper);
+                wrapper.classList.add('open');
+                icon.classList.add('open');
+                icon.textContent = '▲';
+            }
+        }
+    }
+
+    // --- ОСНОВНЫЕ ОБРАБОТЧИКИ ---
+    function bindBusinessEvents() {
+        const orgChatBtn = document.getElementById('btn-org-chat');
+        if (orgChatBtn) {
+            const hasChat = orgChatId !== null;
+            if (!hasChat) orgChatBtn.classList.add('struct-chat-btn--missing');
+            orgChatBtn.onclick = () => {
+                handleChatClick('organization', currentActiveOrgID, orgChatId, orgInfo?.name || 'Организация');
+            };
+        }
+
+        document.getElementById('btn-add-employee')?.addEventListener('click', () => {
+            openAddMemberModal('organization', currentActiveOrgID);
+        });
+        document.getElementById('btn-employee-list')?.addEventListener('click', () => {
+            alert('Список сотрудников (заглушка)');
+        });
+
+        document.getElementById('btn-add-public-structure')?.addEventListener('click', () => openStructureModal('public'));
+        document.getElementById('btn-add-private-structure')?.addEventListener('click', () => openStructureModal('private'));
+
+        document.getElementById('chat-send-form')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const input = document.getElementById('chat-message-input');
+            const text = input.value.trim();
+            if (!text || !currentActiveRoomID) return;
+            await window.apiFetch('/organization/create/message', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ room_id: currentActiveRoomID, text_content: text })
+            });
+            input.value = '';
+        });
+
+        document.getElementById('btn-chat-back')?.addEventListener('click', closeMobileChat);
+        document.getElementById('biz-public-structures')?.addEventListener('click', handleStructureClick);
+        document.getElementById('biz-private-structures')?.addEventListener('click', handleStructureClick);
+    }
+
+    async function handleStructureClick(e) {
+        const target = e.target;
+        const chatBtn = target.closest('.struct-chat-btn');
+        if (chatBtn) {
+            const card = chatBtn.closest('.biz-structure-card');
+            const structId = card?.dataset.structureId;
+            const sectionId = card?.dataset.sectionId;
+            const chatId = card?.dataset.chatId ? Number(card.dataset.chatId) : null;
+            const nameEl = card?.querySelector('.struct-name');
+            const name = nameEl ? nameEl.textContent.replace(/\s*\(.*\)\s*/, '').trim() : '';
+            const id = structId || sectionId;
+            const targetType = structId ? 'structure' : 'section';
+            if (id) handleChatClick(targetType, Number(id), chatId, name);
+            return;
+        }
+        if (target.classList.contains('struct-toggle-icon')) {
+            const structId = target.dataset.structId;
+            if (structId) await handleToggleSections(structId, target);
+            return;
+        }
+        if (target.classList.contains('struct-action-btn')) {
+            const structId = target.dataset.structId;
+            if (structId) openSectionModal(Number(structId));
+            return;
+        }
+        if (target.classList.contains('struct-add-member-btn')) {
+            const structId = target.dataset.structId;
+            if (structId) openAddMemberModal('structure', Number(structId));
+            return;
+        }
+        if (target.classList.contains('struct-members-btn')) {
+            alert('Список участников (заглушка)');
+            return;
+        }
+    }
+
+    // --- РАСКРЫТИЕ СЕКЦИЙ ---
+    async function handleToggleSections(structId, iconElement) {
+        const wrapper = document.getElementById(`sections-${structId}`);
+        if (!wrapper) return;
+        const isOpen = wrapper.classList.contains('open');
+        if (isOpen) {
+            wrapper.classList.remove('open');
+            iconElement.classList.remove('open');
+            iconElement.textContent = '▼';
+            removeExpandedStructure(structId);
+        } else {
+            wrapper.classList.add('open');
+            iconElement.classList.add('open');
+            iconElement.textContent = '▲';
+            addExpandedStructure(structId);
+            await loadSectionsIntoWrapper(structId, wrapper);
+        }
+    }
+
+    function addExpandedStructure(structId) {
+        if (!expandedStructuresCache.has(currentActiveOrgID)) {
+            expandedStructuresCache.set(currentActiveOrgID, new Set());
+        }
+        expandedStructuresCache.get(currentActiveOrgID).add(String(structId));
+    }
+
+    function removeExpandedStructure(structId) {
+        const orgCache = expandedStructuresCache.get(currentActiveOrgID);
+        if (orgCache) orgCache.delete(String(structId));
+    }
+
+    async function loadSectionsIntoWrapper(structId, wrapper) {
+        try {
+            const inner = wrapper.querySelector('.struct-sections-inner');
+            if (!inner) return;
+            inner.innerHTML = `<p style="font-size:11px;color:gray;padding:8px;">Загрузка...</p>`;
+            const res = await window.apiFetch(`/organization/${currentActiveOrgID}/panel/structure/${structId}`);
+            const data = await res.json();
+            const sections = [...(data.public_sections || []), ...(data.private_sections || []), ...(data.limited_sections || [])];
+            if (sections.length === 0) {
+                inner.innerHTML = `<p style="font-size:11px;color:gray;padding:8px;">Нет секций</p>`;
+                return;
+            }
+            const isAdmin = orgInfo?.is_admin;
+            inner.innerHTML = sections.map(sec => {
+                const adminControls = sec.is_admin || isAdmin;
+                const chatId = sec.chat_id ?? null;
+                const hasChat = chatId !== null;
+                const chatBtnClass = hasChat ? 'struct-chat-btn' : 'struct-chat-btn struct-chat-btn--missing';
+                return `
+                    <div class="biz-structure-card" data-section-id="${sec.id}" data-chat-id="${chatId || ''}">
+                        <button class="${chatBtnClass}" title="${hasChat ? 'Чат секции' : 'Чат не создан'}">💬</button>
+                        <div class="struct-right">
+                            <div class="struct-top">
+                                <span class="struct-name">${escHtml(sec.name)} <small style="color:var(--color-text-secondary);">(${escHtml(sec.type)})</small></span>
+                            </div>
+                            <div class="struct-bottom">
+                                ${adminControls ? `<button class="struct-add-member-btn">+</button>` : ''}
+                                <div class="struct-action-gradient"></div>
+                                ${adminControls ? `<button class="struct-members-btn">👥</button>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        } catch (err) {
+            console.error(err);
+            inner.innerHTML = `<p style="color:red;padding:8px;">Ошибка загрузки</p>`;
+        }
+    }
+
+    // --- МОДАЛЬНЫЕ ОКНА ---
+    function initModals() {
+        document.getElementById('btn-cancel-structure')?.addEventListener('click', closeStructureModal);
+        document.getElementById('btn-submit-structure')?.addEventListener('click', submitStructure);
+        document.getElementById('btn-cancel-section')?.addEventListener('click', closeSectionModal);
+        document.getElementById('btn-submit-section')?.addEventListener('click', submitSection);
+        document.getElementById('btn-cancel-member')?.addEventListener('click', closeMemberModal);
+        document.getElementById('btn-submit-member')?.addEventListener('click', submitMember);
+
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) {
+                    overlay.style.display = 'none';
+                    resetModalState();
+                }
+            });
+        });
+    }
+
+    function resetModalState() {
+        modalState.targetStructId = null;
+        modalState.targetMemberType = null;
+        modalState.targetMemberId = null;
+    }
+
+    function openStructureModal(type) {
+        document.getElementById('modal-create-structure').style.display = 'flex';
+        document.getElementById('input-struct-name').value = '';
+        document.getElementById('select-struct-type').value = type;
+        document.getElementById('input-struct-name').focus();
+    }
+    function closeStructureModal() { document.getElementById('modal-create-structure').style.display = 'none'; }
+    async function submitStructure() {
+        const name = document.getElementById('input-struct-name').value.trim();
+        const type = document.getElementById('select-struct-type').value;
+        if (!name) return alert('Введите название структуры');
+        const res = await window.apiFetch('/organization/create/structure', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ org_id: currentActiveOrgID, name, type })
+        });
+        if (res.ok) { closeStructureModal(); await switchToBusinessAccount(currentActiveOrgID); }
+        else alert('Ошибка при создании структуры');
+    }
+
+    function openSectionModal(structId) {
+        modalState.targetStructId = structId;
+        document.getElementById('modal-create-section').style.display = 'flex';
+        document.getElementById('input-section-name').value = '';
+        document.getElementById('select-section-type').value = 'public';
+        document.getElementById('input-section-name').focus();
+    }
+    function closeSectionModal() { document.getElementById('modal-create-section').style.display = 'none'; modalState.targetStructId = null; }
+    async function submitSection() {
+        const name = document.getElementById('input-section-name').value.trim();
+        const type = document.getElementById('select-section-type').value;
+        if (!name) return alert('Введите название секции');
+        if (!modalState.targetStructId) return;
+        const res = await window.apiFetch('/organization/create/section', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ org_id: currentActiveOrgID, stucture_id: modalState.targetStructId, name, type })
+        });
+        if (res.ok) {
+            closeSectionModal();
+            const wrapper = document.getElementById(`sections-${modalState.targetStructId}`);
+            const icon = document.querySelector(`.struct-toggle-icon[data-struct-id="${modalState.targetStructId}"]`);
+            if (wrapper && !wrapper.classList.contains('open')) {
+                wrapper.classList.add('open');
+                if (icon) { icon.classList.add('open'); icon.textContent = '▲'; }
+                addExpandedStructure(modalState.targetStructId);
+            }
+            if (wrapper) await loadSectionsIntoWrapper(modalState.targetStructId, wrapper);
+        } else alert('Ошибка при создании секции');
+    }
+
+    function openAddMemberModal(targetType, targetId) {
+        modalState.targetMemberType = targetType;
+        modalState.targetMemberId = targetId;
+        document.getElementById('modal-add-member').style.display = 'flex';
+        document.getElementById('input-member-userid').value = '';
+        document.getElementById('input-member-name').value = '';
+        document.getElementById('input-member-userid').focus();
+    }
+    function closeMemberModal() { document.getElementById('modal-add-member').style.display = 'none'; modalState.targetMemberType = null; modalState.targetMemberId = null; }
+    async function submitMember() {
+        const userId = document.getElementById('input-member-userid').value.trim();
+        const name = document.getElementById('input-member-name').value.trim();
+        if (!userId || !name) return alert('Заполните все поля');
+        const res = await window.apiFetch('/organization/add/member', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ target_id: modalState.targetMemberId, target_type: modalState.targetMemberType, org_id: currentActiveOrgID, user_id: Number(userId), name, role: 'member' })
+        });
+        if (res.ok) { closeMemberModal(); alert('Сотрудник добавлен!'); }
+        else alert('Ошибка при добавлении сотрудника');
+    }
+
+    // --- ЧАТ ---
+    async function loadChatPanel(orgId) {
+        try {
+            const res = await window.apiFetch(`/organization/${orgId}/chat`);
+            const data = await res.json();
+            const listContainer = document.getElementById('biz-chat-channels-list');
+            if (!listContainer) return;
+            const channels = data.panel || [];
+            if (channels.length === 0) {
+                listContainer.innerHTML = `<p style="font-size:11px;color:gray;padding:8px;">Нет каналов</p>`;
+                return;
+            }
+            listContainer.innerHTML = channels.map(ch => {
+                // main всегда первая, остальные как есть
+                const sortedRooms = [...(ch.rooms || [])].sort((a, b) => {
+                    if (a.is_main) return -1;
+                    if (b.is_main) return 1;
+                    return 0;
+                });
+                return `
+                    <div class="chat-channel-block" data-channel-id="${ch.channel.id}">
+                        <div class="chat-channel-header">
+                            <span class="chat-channel-arrow">▶</span>
+                            <span class="chat-channel-icon">📢</span>
+                            <span class="chat-channel-name">${escHtml(ch.channel.name)}</span>
+                            <button class="chat-channel-add-room-btn" data-channel-id="${ch.channel.id}" title="Создать комнату">+</button>
+                        </div>
+                        <div class="chat-channel-rooms" id="channel-rooms-${ch.channel.id}" style="display:none;">
+                            ${sortedRooms.map(room => `
+                                <div class="chat-room-card" data-room-id="${room.id}" data-room-name="${escHtml(room.name)}" data-channel-id="${ch.channel.id}">
+                                    <span class="chat-room-icon">${room.is_main ? '⭐' : '🚪'}</span>
+                                    <span class="chat-room-name-text">${escHtml(room.name)}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Раскрытие/скрытие каналов
+            listContainer.querySelectorAll('.chat-channel-header').forEach(header => {
+                header.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('chat-channel-add-room-btn')) return;
+                    const block = header.closest('.chat-channel-block');
+                    const channelId = block.dataset.channelId;
+                    const roomsContainer = document.getElementById(`channel-rooms-${channelId}`);
+                    const arrow = header.querySelector('.chat-channel-arrow');
+                    if (roomsContainer) {
+                        const isHidden = roomsContainer.style.display === 'none';
+                        roomsContainer.style.display = isHidden ? 'block' : 'none';
+                        if (arrow) arrow.textContent = isHidden ? '▼' : '▶';
+                    }
+                });
+            });
+
+            // Создание комнаты
+            listContainer.querySelectorAll('.chat-channel-add-room-btn').forEach(btn => {
+                btn.addEventListener('click', async (e) => {
+                    e.stopPropagation();
+                    const channelId = btn.dataset.channelId;
+                    const name = prompt('Название комнаты:');
+                    const type = prompt('Тип (public/private):', 'public');
+                    if (!name) return;
+                    await window.apiFetch('/organization/create/room', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({ org_id: currentActiveOrgID, parent_id: Number(channelId), name, type })
+                    });
+                    await loadChatPanel(currentActiveOrgID);
+                });
+            });
+
+            // Выбор комнаты
+            listContainer.querySelectorAll('.chat-room-card').forEach(el => {
+                el.addEventListener('click', () => {
+                    listContainer.querySelectorAll('.chat-room-card').forEach(x => x.classList.remove('active'));
+                    el.classList.add('active');
+                    openRoomMessages(Number(el.dataset.roomId), el.dataset.roomName);
+                });
+            });
+        } catch (err) { console.error(err); }
+    }
+
+    async function openRoomMessages(roomId, roomName) {
+        currentActiveRoomID = roomId;
+        clearInterval(messagePollingInterval);
+
+        document.querySelectorAll('.chat-room-card').forEach(x => x.classList.remove('active'));
+        const targetRoom = document.querySelector(`.chat-room-card[data-room-id="${roomId}"]`);
+        if (targetRoom) {
+            targetRoom.classList.add('active');
+            const channelId = targetRoom.dataset.channelId;
+            if (channelId) {
+                const roomsContainer = document.getElementById(`channel-rooms-${channelId}`);
+                const arrow = document.querySelector(`.chat-channel-block[data-channel-id="${channelId}"] .chat-channel-arrow`);
+                if (roomsContainer && roomsContainer.style.display === 'none') {
+                    roomsContainer.style.display = 'block';
+                    if (arrow) arrow.textContent = '▼';
+                }
+            }
+        }
+
+        const placeholder = document.getElementById('biz-chat-placeholder');
+        if (placeholder) placeholder.style.display = 'none';
+        const win = document.getElementById('biz-chat-window');
+        if (win) win.style.display = 'flex';
+        const titleEl = document.getElementById('active-chat-name');
+        if (titleEl) titleEl.textContent = roomName;
+        const msgContainer = document.getElementById('chat-messages-container');
+        if (!msgContainer) return;
+        msgContainer.innerHTML = '';
+
+        async function fetchMsgs() {
+            try {
+                const url = `/organization/${currentActiveOrgID}/chat/${roomId}/0`;
+                const res = await window.apiFetch(url);
+                if (!res.ok) return;
+                const data = await res.json();
+                const messages = data.messages || [];
+                msgContainer.innerHTML = messages.map(msg => `
+                    <div class="msg-item">
+                        <img src="${escHtml(msg.user_avatar || './assets/svg/profile.svg')}" class="msg-avatar" alt="avatar">
+                        <div class="msg-bubble">
+                            <div class="msg-meta">
+                                <span class="msg-author">@${escHtml(msg.username)}</span>
+                                <span class="msg-time">${new Date(msg.created_at).toLocaleTimeString()}</span>
+                            </div>
+                            <div class="msg-text">${escHtml(msg.text_content)}</div>
+                        </div>
+                    </div>
+                `).join('');
+                msgContainer.scrollTop = msgContainer.scrollHeight;
+            } catch (err) {}
+        }
+
+        await fetchMsgs();
+        messagePollingInterval = setInterval(fetchMsgs, 3000);
+
+        if (window.innerWidth <= 900) {
+            document.getElementById('mainGrid')?.classList.add('show-chat-mobile');
+            const backBtn = document.getElementById('btn-chat-back');
+            if (backBtn) backBtn.style.display = 'inline-flex';
+        }
+    }
+
+    function closeMobileChat() {
+        document.getElementById('mainGrid')?.classList.remove('show-chat-mobile');
+        const backBtn = document.getElementById('btn-chat-back');
+        if (backBtn) backBtn.style.display = 'none';
+        clearInterval(messagePollingInterval);
+        currentActiveRoomID = null;
+        const win = document.getElementById('biz-chat-window');
+        if (win) win.style.display = 'none';
+        const placeholder = document.getElementById('biz-chat-placeholder');
+        if (placeholder) placeholder.style.display = 'flex';
+    }
+
+    /**
+     * Открывает чат для таргета.
+     * Если chatId есть — ищет канал с этим ID, затем main-комнату (is_main=true),
+     * если нет main — первую комнату.
+     */
+    async function handleChatClick(targetType, targetId, chatId, displayName) {
+        if (chatId) {
+            try {
+                const res = await window.apiFetch(`/organization/${currentActiveOrgID}/chat`);
+                const data = await res.json();
+                const channels = data.panel || [];
+                for (const ch of channels) {
+                    if (ch.channel.id === chatId && ch.rooms && ch.rooms.length > 0) {
+                        // Ищем main-комнату
+                        const mainRoom = ch.rooms.find(r => r.is_main) || ch.rooms[0];
+                        openRoomMessages(mainRoom.id, mainRoom.name);
+                        return;
+                    }
+                }
+                openRoomMessages(chatId, displayName);
+            } catch (err) {
+                console.error(err);
+                openRoomMessages(chatId, displayName);
+            }
+            return;
+        }
+
+        // Создаём канал
+        const name = displayName || `Чат ${targetType}`;
+        try {
+            const res = await window.apiFetch('/organization/create/channel', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ org_id: currentActiveOrgID, name, target_type: targetType, target_id: targetId })
+            });
+            if (res.ok) {
+                alert('Чат создан!');
+                await switchToBusinessAccount(currentActiveOrgID);
+                if (targetType === 'organization' && orgChatId) {
+                    handleChatClick('organization', currentActiveOrgID, orgChatId, displayName);
+                }
+            } else {
+                alert('Ошибка при создании чата');
+            }
+        } catch (err) {
+            console.error(err);
+            alert('Ошибка при создании чата');
+        }
+    }
+})();
+
+================================================================================
+
+📁 ПУТЬ: /home/tim/ZedProjects/SocialBiz3/static/feeds/profile.html
+📄 СОДЕРЖИМОЕ:
+<div class="profile-card">
+    <div class="profile-card__avatar"></div>
+    <h2 class="profile-card__login">@user_login</h2>
+    <p class="profile-card__name">Alex Johnson</p>
+    <p class="profile-card__bio">Designer & dreamer. Love coffee.</p>
+</div>
+<div class="profile-stats">
+    <button class="stat-btn" data-stat="subscriptions"><span class="stat-btn__value">128</span><span class="stat-btn__label">Following</span></button>
+    <button class="stat-btn" data-stat="subscribers"><span class="stat-btn__value">256</span><span class="stat-btn__label">Followers</span></button>
+    <button class="stat-btn" data-stat="blogs"><span class="stat-btn__value">12</span><span class="stat-btn__label">Blogs</span></button>
+    <button class="stat-btn" data-stat="posts"><span class="stat-btn__value">45</span><span class="stat-btn__label">Posts</span></button>
+    <button class="stat-btn" data-stat="topics"><span class="stat-btn__value">23</span><span class="stat-btn__label">Topics</span></button>
+    <button class="stat-btn stat-btn--active" data-stat="pins"><span class="stat-btn__value">67</span><span class="stat-btn__label">Pins</span></button>
+</div>
+<div id="profile-content" class="profile-content"></div>
+
+================================================================================
+
+📁 ПУТЬ: /home/tim/ZedProjects/SocialBiz3/static/feeds/feed-places.html
+📄 СОДЕРЖИМОЕ:
+<div class="places">
+    <div class="places__tabs">
+        <button class="places__tab places__tab--active" data-tab="establishments">Заведения</button>
+        <button class="places__tab" data-tab="events">События</button>
+        <button class="places__tab" data-tab="places">Места</button>
+    </div>
+
+    <div class="places__cards places__cards--active" data-tab="establishments">
+        <article class="place-card">
+            <img class="place-card__image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='250'%3E%3Crect fill='%233a4a5a'/%3E%3C/svg%3E" alt="Cozy coffee shop">
+            <div class="place-card__body">
+                <div class="place-card__left">
+                    <div class="place-card__header">
+                        <div class="place-card__avatar"></div>
+                        <h3 class="place-card__title">Aroma Coffee</h3>
+                    </div>
+                    <p class="place-card__description">Specialty coffee and fresh croissants. A very long description that might wrap but stay beautifully in the card.</p>
+                </div>
+                <div class="place-card__right">
+                    <div class="place-card__detail">📍 0.8 km</div>
+                    <div class="place-card__detail place-card__detail--rating">⭐ 4.7</div>
+                    <div class="place-card__badges">
+                        <div class="place-card__badge" title="Type: Cafe">☕</div>
+                        <div class="place-card__badge" title="Best item: Croissant">🥐</div>
+                        <div class="place-card__badge" title="Age rating: All">0+</div>
+                    </div>
+                </div>
+            </div>
+            <div class="place-card__footer">ул. Цветочная, 12</div>
+        </article>
+
+        <article class="place-card">
+            <img class="place-card__image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='250'%3E%3Crect fill='%234a5a6a'/%3E%3C/svg%3E" alt="Elegant restaurant">
+            <div class="place-card__body">
+                <div class="place-card__left">
+                    <div class="place-card__header">
+                        <div class="place-card__avatar" style="background:linear-gradient(135deg,#C084FC,#A78BFA);"></div>
+                        <h3 class="place-card__title">Evening Restaurant</h3>
+                    </div>
+                    <p class="place-card__description">Fine dining with live jazz.</p>
+                </div>
+                <div class="place-card__right">
+                    <div class="place-card__detail">📍 1.2 km</div>
+                    <div class="place-card__detail place-card__detail--rating">⭐ 4.9</div>
+                    <div class="place-card__badges">
+                        <div class="place-card__badge" title="Type: Restaurant">🍽️</div>
+                        <div class="place-card__badge" title="Best item: Steak">🥩</div>
+                        <div class="place-card__badge" title="Age rating: 18+">18+</div>
+                    </div>
+                </div>
+            </div>
+            <div class="place-card__footer">пр. Ленина, 45</div>
+        </article>
+    </div>
+
+    <div class="places__cards" data-tab="events">
+        <article class="place-card">
+            <img class="place-card__image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='250'%3E%3Crect fill='%235a5a6a'/%3E%3C/svg%3E" alt="Art exhibition">
+            <div class="place-card__body">
+                <div class="place-card__left">
+                    <div class="place-card__header">
+                        <div class="place-card__avatar"></div>
+                        <h3 class="place-card__title">Modern Art Exhibition</h3>
+                    </div>
+                    <p class="place-card__description">Works by emerging artists.</p>
+                </div>
+                <div class="place-card__right">
+                    <div class="place-card__detail">📍 2.1 km</div>
+                    <div class="place-card__detail place-card__detail--rating">⭐ 4.5</div>
+                    <div class="place-card__badges">
+                        <div class="place-card__badge" title="Type: Exhibition">🎨</div>
+                        <div class="place-card__badge" title="Best item: Painting">🖼️</div>
+                        <div class="place-card__badge" title="Age rating: 12+">12+</div>
+                    </div>
+                </div>
+            </div>
+            <div class="place-card__footer">ул. Творческая, 3</div>
+        </article>
+    </div>
+
+    <div class="places__cards" data-tab="places">
+        <article class="place-card">
+            <img class="place-card__image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='250'%3E%3Crect fill='%236a6a6a'/%3E%3C/svg%3E" alt="Sunny park">
+            <div class="place-card__body">
+                <div class="place-card__left">
+                    <div class="place-card__header">
+                        <div class="place-card__avatar" style="background:linear-gradient(135deg,#6D28D9,#A78BFA);"></div>
+                        <h3 class="place-card__title">Sunny Park</h3>
+                    </div>
+                    <p class="place-card__description">Green oasis with a pond.</p>
+                </div>
+                <div class="place-card__right">
+                    <div class="place-card__detail">📍 0.5 km</div>
+                    <div class="place-card__detail place-card__detail--rating">⭐ 4.8</div>
+                    <div class="place-card__badges">
+                        <div class="place-card__badge" title="Type: Park">🌳</div>
+                        <div class="place-card__badge" title="Best item: Free entry">🆓</div>
+                        <div class="place-card__badge" title="Age rating: All">0+</div>
+                    </div>
+                </div>
+            </div>
+            <div class="place-card__footer">ул. Природная, 7</div>
+        </article>
+    </div>
+</div>
+
+================================================================================
+
+📁 ПУТЬ: /home/tim/ZedProjects/SocialBiz3/static/feeds/feed-posts.html
+📄 СОДЕРЖИМОЕ:
+<article class="post-card">
+    <div class="post-card__image-wrapper">
+        <div class="author-overlay"><div class="author-overlay__avatar"></div><span class="author-overlay__nick">@alex</span></div>
+    </div>
+    <div class="post-card__content">
+        <h3 class="post-card__title">Morning Coffee Routine</h3>
+        <p class="post-card__text">Discovering the best latte art in town. Click to expand this super long text that keeps going and going until you realise you should just click...</p>
+    </div>
+    <div class="reactions-bar"><span>❤️ 42</span><span>💬 12</span><span>👁️ 356</span></div>
+</article>
+<article class="post-card">
+    <div class="post-card__image-wrapper" style="background:#1e1a40;">
+        <div class="author-overlay"><div class="author-overlay__avatar" style="background:#f0a;"></div><span class="author-overlay__nick">@jane</span></div>
+    </div>
+    <div class="post-card__content">
+        <h3 class="post-card__title">Sunset Vibes</h3>
+        <p class="post-card__text">Golden hour at the beach.</p>
+    </div>
+    <div class="reactions-bar"><span>❤️ 7</span><span>💬 2</span><span>👁️ 89</span></div>
+</article>
+
+================================================================================
+
+📁 ПУТЬ: /home/tim/ZedProjects/SocialBiz3/static/feeds/feed-pins.html
+📄 СОДЕРЖИМОЕ:
+<div class="pins-grid">
+    <div class="pin-card">
+        <img class="pin-card__image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%232a1e3a'/%3E%3C/svg%3E" alt="">
+        <div class="author-overlay"><div class="author-overlay__avatar"></div><span>@pinner</span></div>
+        <div class="reactions-overlay"><span>❤️ 15</span><span>💬 3</span><span>👁️ 98</span></div>
+    </div>
+    <div class="pin-card">
+        <img class="pin-card__image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='500'%3E%3Crect fill='%231e1a40'/%3E%3C/svg%3E" alt="">
+        <div class="author-overlay"><div class="author-overlay__avatar" style="background:#f0a;"></div><span>@tallpin</span></div>
+        <div class="reactions-overlay"><span>❤️ 89</span><span>💬 12</span><span>👁️ 450</span></div>
+    </div>
+
+    <div class="pin-card">
+        <img class="pin-card__image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='700'%3E%3Crect fill='%231e1a40'/%3E%3C/svg%3E" alt="">
+        <div class="author-overlay"><div class="author-overlay__avatar" style="background:#f0a;"></div><span>@tallpin</span></div>
+        <div class="reactions-overlay"><span>❤️ 89</span><span>💬 12</span><span>👁️ 450</span></div>
+    </div>
+
+    <div class="pin-card">
+        <img class="pin-card__image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='1000'%3E%3Crect fill='%231e1a40'/%3E%3C/svg%3E" alt="">
+        <div class="author-overlay"><div class="author-overlay__avatar" style="background:#f0a;"></div><span>@tallpin</span></div>
+        <div class="reactions-overlay"><span>❤️ 89</span><span>💬 12</span><span>👁️ 450</span></div>
+    </div>
+
+    <div class="pin-card">
+        <img class="pin-card__image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Crect fill='%231e1a40'/%3E%3C/svg%3E" alt="">
+        <div class="author-overlay"><div class="author-overlay__avatar" style="background:#f0a;"></div><span>@tallpin</span></div>
+        <div class="reactions-overlay"><span>❤️ 89</span><span>💬 12</span><span>👁️ 450</span></div>
+    </div>
+
+    <div class="pin-card">
+        <img class="pin-card__image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect fill='%231e1a40'/%3E%3C/svg%3E" alt="">
+        <div class="author-overlay"><div class="author-overlay__avatar" style="background:#f0a;"></div><span>@tallpin</span></div>
+        <div class="reactions-overlay"><span>❤️ 89</span><span>💬 12</span><span>👁️ 450</span></div>
+    </div>
+
+    <div class="pin-card">
+        <img class="pin-card__image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='350'%3E%3Crect fill='%231e1a40'/%3E%3C/svg%3E" alt="">
+        <div class="author-overlay"><div class="author-overlay__avatar" style="background:#f0a;"></div><span>@tallpin</span></div>
+        <div class="reactions-overlay"><span>❤️ 89</span><span>💬 12</span><span>👁️ 450</span></div>
+    </div>
+
+    <div class="pin-card">
+        <img class="pin-card__image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='500'%3E%3Crect fill='%231e1a40'/%3E%3C/svg%3E" alt="">
+        <div class="author-overlay"><div class="author-overlay__avatar" style="background:#f0a;"></div><span>@tallpin</span></div>
+        <div class="reactions-overlay"><span>❤️ 89</span><span>💬 12</span><span>👁️ 450</span></div>
+    </div>
+
+    <div class="pin-card">
+        <img class="pin-card__image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='500'%3E%3Crect fill='%231e1a40'/%3E%3C/svg%3E" alt="">
+        <div class="author-overlay"><div class="author-overlay__avatar" style="background:#f0a;"></div><span>@tallpin</span></div>
+        <div class="reactions-overlay"><span>❤️ 89</span><span>💬 12</span><span>👁️ 450</span></div>
+    </div>
+
+    <div class="pin-card">
+        <img class="pin-card__image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='500'%3E%3Crect fill='%231e1a40'/%3E%3C/svg%3E" alt="">
+        <div class="author-overlay"><div class="author-overlay__avatar" style="background:#f0a;"></div><span>@tallpin</span></div>
+        <div class="reactions-overlay"><span>❤️ 89</span><span>💬 12</span><span>👁️ 450</span></div>
+    </div>
+    
+</div>
+
+================================================================================
+
+📁 ПУТЬ: /home/tim/ZedProjects/SocialBiz3/static/feeds/feed-topics.html
+📄 СОДЕРЖИМОЕ:
+<article class="topic-card">
+    <div class="author-overlay">
+        <div class="author-overlay__avatar"></div>
+        <span class="author-overlay__nick">@thinker</span>
+    </div>
+    <div class="topic-card__body">
+        <h3 class="topic-card__title">The future of AI</h3>
+        <p class="topic-card__text">Discussion about artificial general intelligence and its impact on society. Everyone's opinion matters.</p>
+    </div>
+    <div class="reactions-bar">
+        <span>❤️ 23</span>
+        <span>💬 8</span>
+        <span>👁️ 134</span>
+    </div>
+</article>
+
+<article class="topic-card">
+    <div class="author-overlay">
+        <div class="author-overlay__avatar" style="background:#f0a;"></div>
+        <span class="author-overlay__nick">@designer</span>
+    </div>
+    <div class="topic-card__body">
+        <h3 class="topic-card__title">Minimalist UI trends</h3>
+        <p class="topic-card__text">Flat design is back? Let's talk about it.</p>
+    </div>
+    <div class="reactions-bar">
+        <span>❤️ 5</span>
+        <span>💬 1</span>
+        <span>👁️ 67</span>
+    </div>
+</article>
+
+================================================================================
+

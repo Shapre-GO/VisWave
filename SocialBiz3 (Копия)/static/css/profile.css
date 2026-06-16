@@ -1,0 +1,132 @@
+.profile-card {
+    width: 100%;
+    max-width: 650px;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: 32px;
+    margin: 0 auto 24px;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+}
+
+.profile-card__avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #A78BFA, #C084FC);
+    margin: 0 auto 16px;
+    box-shadow: 0 4px 20px rgba(167, 139, 250, 0.5);
+}
+
+.profile-card__login { font-size: var(--font-size-xl); color: var(--color-white); margin-bottom: 6px; }
+.profile-card__name { font-size: var(--font-size-base); color: var(--color-text-secondary); margin-bottom: 8px; }
+.profile-card__bio { font-size: var(--font-size-s); color: var(--color-text-secondary); max-width: 70%; margin: 0 auto; }
+
+.profile-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.stat-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-l);
+    padding: 14px 16px;
+    min-width: 90px;
+    cursor: pointer;
+    transition: all 0.25s;
+    color: var(--color-text-secondary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+.stat-btn:hover,
+.stat-btn--active {
+    background: rgba(167, 139, 250, 0.1);
+    border-color: var(--color-accent-primary);
+    box-shadow: 0 0 15px rgba(167, 139, 250, 0.3);
+    color: var(--color-white);
+}
+.stat-btn__value { font-size: var(--font-size-lg); font-weight: 700; }
+.stat-btn__label { font-size: var(--font-size-xs); }
+
+.profile-content {
+    max-width: 650px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* ===== Masonry layout (replaces profile-grid-2 / profile-grid-3) ===== */
+.profile-masonry {
+    column-gap: 16px;
+    column-fill: balance;
+    margin: 0;
+}
+
+.profile-masonry .profile-card-item {
+    break-inside: avoid;
+    margin-bottom: 16px;
+}
+
+/* ===== Card item ===== */
+.profile-card-item {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: var(--glass-border);
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    transition: all 0.3s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+.profile-card-item:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.5); }
+
+/* Image wrapper for positioning author overlay */
+.profile-card-item__image-wrapper {
+    position: relative;
+    line-height: 0;
+}
+.profile-card-item__image-wrapper .author-overlay {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.profile-card-item__image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.profile-card-item__text {
+    padding: 14px;
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+    flex: 1;
+    word-break: break-word;
+}
+
+/* No-image card — space for absolute author overlay */
+.profile-card-item--no-image {
+    padding-top: 56px;
+}
+.profile-card-item--no-image .author-overlay {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+/* ===== Subscriptions / subscribers ===== */
+.subscription-item {
+    display: flex; align-items: center; gap: 12px; padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.subscription-item__avatar { width: 36px; height: 36px; border-radius: 50%; background: #ccc; }
+.subscription-item__nick { font-weight: 500; color: var(--color-white); }

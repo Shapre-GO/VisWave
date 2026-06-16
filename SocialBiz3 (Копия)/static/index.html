@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialBiz</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/feed-posts.css">
+    <link rel="stylesheet" href="css/feed-topics.css">
+    <link rel="stylesheet" href="css/feed-pins.css">
+    <link rel="stylesheet" href="css/feed-places.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar" aria-label="Main navigation">
+            <div class="sidebar__top">
+                <button class="sidebar__button sidebar__logo" id="sidebar-logo-home" aria-label="Home">
+                    <img src="./assets/svg/logo.svg" alt="Logo" class="button__icon">
+                </button>
+                <nav class="sidebar__nav" aria-label="Primary sections">
+                    <button class="sidebar__button sidebar__button--notifications hover-glow" aria-label="Notifications">
+                        <img src="./assets/svg/notification.svg" alt="Notifications" class="button__icon">
+                    </button>
+
+                    <div class="sidebar__profile-group" style="position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; gap: 10px;">
+                        <button class="sidebar__button sidebar__button--profile hover-glow" aria-label="Profile">
+                            <img src="./assets/svg/profile.svg" alt="Profile" class="button__icon">
+                        </button>
+                        
+                        <div id="org-switcher-trigger" class="org-indicator hover-glow" title="Мои организации">
+                            <span>B</span>
+                        </div>
+                        
+                        <div id="org-dropdown" class="org-dropdown" hidden>
+                            <div class="org-dropdown__list" id="org-list"></div>
+                            <button id="btn-create-org" class="org-dropdown__create-btn">+ Создать организацию</button>
+                        </div>
+                    </div>
+
+                    <button class="sidebar__button sidebar__button--chat hover-glow" aria-label="Chat">
+                        <img src="./assets/svg/chat.svg" alt="Chat" class="button__icon">
+                    </button>
+
+                    <button class="sidebar__button sidebar__button--groups hover-glow" aria-label="Groups">
+                        <img src="./assets/svg/group.svg" alt="Groups" class="button__icon">
+                    </button>
+                </nav>
+            </div>
+            <div class="sidebar__bottom">
+                <button class="sidebar__button sidebar__button--settings hover-glow" id="btn-auth-logout" aria-label="Logout">
+                    <img src="./assets/svg/settings.svg" alt="Settings" class="button__icon">
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-wrapper">
+            <div class="search">
+                <input type="text" class="search__input" placeholder="Search..." aria-label="System search">
+            </div>
+            
+            <div id="feed-container" class="feed-container"></div>
+            
+            <div class="action-bar-wrapper">
+                <div class="action-bar" role="toolbar" aria-label="Content actions">
+                    <button class="action-bar__button action-bar__button--posts hover-glow" data-feed="posts" aria-label="Posts">
+                        <img src="./assets/svg/posts.svg" alt="Posts" class="button__icon">
+                    </button>
+
+                    <button class="action-bar__button action-bar__button--topics hover-glow" data-feed="topics" aria-label="Topics">
+                        <img src="./assets/svg/topics.svg" alt="Topics" class="button__icon">
+                    </button>
+
+                    <button class="action-bar__button action-bar__button--create hover-glow" id="btn-global-create-content" aria-label="Create content">
+                        <img src="./assets/svg/create.svg" alt="Create" class="button__icon">
+                    </button>
+
+                    <button class="action-bar__button action-bar__button--pins hover-glow" data-feed="pins" aria-label="Pins">
+                        <img src="./assets/svg/pins.svg" alt="Pins" class="button__icon">         
+                    </button>
+
+                    <button class="action-bar__button action-bar__button--places hover-glow" data-feed="places" aria-label="Places">
+                        <img src="./assets/svg/maps.svg" alt="Places" class="button__icon">
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/main.js"></script>
+    <script src="js/business.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+.pins-grid {
+    width: 100%;
+    padding: 0 20px;
+    column-count: 2;
+    column-gap: 16px;
+}
+@media (min-width: 900px) { .pins-grid { column-count: 3; } }
+@media (min-width: 1400px) { .pins-grid { column-count: 4; } }
+
+.pin-card {
+    break-inside: avoid;
+    margin-bottom: 16px;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    position: relative;
+    background: rgba(30, 25, 55, 0.5);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.pin-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 20px rgba(167, 139, 250, 0.3);
+}
+
+.pin-card__image {
+    width: 100%;
+    display: block;
+    height: auto;
+    min-height: 180px;
+    object-fit: cover;
+    background: linear-gradient(45deg, #2a1e3a, #1e1a40);
+}
